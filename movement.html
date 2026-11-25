@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Конструктор заявок из Excel</title>
     <style>
+        /* --- Стили Блока 1: Базовый сброс и фон страницы --- */
         * {
             margin: 0;
             padding: 0;
@@ -42,7 +43,7 @@
             padding-bottom: 8px;
         }
 
-        /* ---------- Загрузка файлов ---------- */
+        /* --- Стили Блока 1: Загрузка файлов и шаблон --- */
         .file-upload {
             border: 3px dashed #3498db;
             border-radius: 12px;
@@ -121,7 +122,7 @@
             overflow-wrap: break-word;
         }
 
-        /* ---------- Статистика ---------- */
+        /* --- Стили Блока 2: Статистика и сгенерированные заявки --- */
         .stats {
             background: #ecf0f1;
             padding: 20px;
@@ -139,7 +140,6 @@
             color: #2c3e50;
         }
 
-        /* ---------- Результаты ---------- */
         .result-item {
             background: #f8f9fa;
             border: 1px solid #dee2e6;
@@ -212,7 +212,7 @@
             gap: 10px;
         }
 
-        /* ---------- Исключённые маршруты ---------- */
+        /* Исключённые маршруты и ошибки */
         .low-tonnage-item {
             background: #fff3cd;
             border: 1px solid #ffeaa7;
@@ -253,78 +253,7 @@
             word-break: break-word;
         }
 
-        /* ---------- Печать ---------- */
-        .print-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin: 20px 0;
-        }
-        .print-table td {
-            border: 2px solid #34495e;
-            padding: 15px;
-            font-size: 1.1em;
-            word-break: break-word;
-        }
-        .print-table tr:first-child {
-            background: #34495e;
-            color: white;
-            font-weight: bold;
-        }
-        .print-only {
-            display: none;
-        }
-        .print-summary {
-            margin-top: 30px;
-            padding: 20px;
-            background: #f8f9fa;
-            border-radius: 8px;
-            text-align: center;
-            font-size: 1.5em;
-            font-weight: bold;
-            color: #2c3e50;
-            border: 2px solid #34495e;
-        }
-
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            .print-only {
-                display: block !important;
-            }
-            body {
-                background: white;
-                padding: 0;
-            }
-            .container {
-                box-shadow: none;
-                border-radius: 0;
-                padding: 10px;
-            }
-            #printSection,
-            #printSection * {
-                font-size: 10px !important;
-            }
-            .print-summary {
-                font-size: 22px !important;
-            }
-        }
-        @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-            }
-            .result-item,
-            .buttons-row {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .button-group {
-                width: 100%;
-                justify-content: flex-start;
-            }
-        }
-
-        /* ---------- Блок настройки строк ---------- */
+        /* --- Стили Блока 3: Настройка строк отчёта --- */
         .report-header-section {
             background: #e8f4fd;
             border: 2px solid #3498db;
@@ -364,8 +293,6 @@
             border-color: #2980b9;
             box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
         }
-
-        /* ---------- Строка 2 ---------- */
         .report-line2-wrapper {
             display: flex;
             flex: 1;
@@ -415,8 +342,6 @@
             cursor: pointer;
             accent-color: #3498db;
         }
-
-        /* ---------- Поля XX ---------- */
         .xx-fields-container {
             display: flex;
             flex-wrap: wrap;
@@ -476,34 +401,7 @@
             box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
         }
 
-        @media (max-width: 768px) {
-            .xx-fields-container {
-                padding-left: 0;
-                justify-content: center;
-            }
-            .report-row {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .report-label {
-                min-width: auto;
-            }
-            .report-select {
-                min-width: auto;
-                width: 100%;
-            }
-            .report-line2-wrapper {
-                flex-direction: column;
-                align-items: stretch;
-                min-width: auto;
-                width: 100%;
-            }
-            .checkbox-label {
-                justify-content: center;
-            }
-        }
-
-        /* ---------- Превью ---------- */
+        /* --- Стили Блока 4: Превью сообщения --- */
         .preview-section {
             background: #f8f9fa;
             border: 2px solid #28a745;
@@ -537,7 +435,7 @@
             margin: 0;
         }
 
-        /* ---------- Примечания ---------- */
+        /* --- Стили Блока 5: Примечания --- */
         .notes-section {
             background: #fff9e6;
             border: 2px solid #f39c12;
@@ -559,7 +457,7 @@
         }
         .notes-textarea {
             width: 100%;
-            min-height: 80px;
+            min-height: 120px;
             padding: 12px 15px;
             border: 2px solid #f39c12;
             border-radius: 8px;
@@ -580,7 +478,7 @@
             font-style: italic;
         }
 
-        /* ---------- План ---------- */
+        /* --- Стили Блока 6: Калькулятор плана --- */
         .plan-section {
             background: #e8f5e9;
             border: 2px solid #4caf50;
@@ -660,20 +558,37 @@
             color: #1b5e20;
         }
 
-        @media (max-width: 768px) {
-            .plan-row {
-                flex-direction: column;
-                align-items: stretch;
-            }
-            .plan-input-group {
-                justify-content: center;
-            }
-            .plan-result {
-                min-width: auto;
-            }
+        /* --- Стили Блока 8: Печатная версия --- */
+        .print-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
         }
-
-        /* ---------- Печать ---------- */
+        .print-table td {
+            border: 2px solid #34495e;
+            padding: 15px;
+            font-size: 1.1em;
+            word-break: break-word;
+        }
+        .print-table tr:first-child {
+            background: #34495e;
+            color: white;
+            font-weight: bold;
+        }
+        .print-only {
+            display: none;
+        }
+        .print-summary {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2c3e50;
+            border: 2px solid #34495e;
+        }
         .print-notes {
             margin-top: 30px;
             padding: 20px;
@@ -717,7 +632,102 @@
             color: #1b5e20;
         }
 
+
+        /* --- Визуальные бейджи номеров блоков на странице --- */
+        .block-wrapper {
+            position: relative;
+            border: 2px dashed rgba(52, 152, 219, 0.45);
+            border-radius: 12px;
+            padding: 18px 15px 15px 15px;
+            margin-bottom: 22px;
+        }
+        .block-badge {
+            position: absolute;
+            top: -13px;
+            left: 16px;
+            background: #2c3e50;
+            color: #fff;
+            font-size: 0.8em;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+            z-index: 10;
+        }
+
+        /* Медиа-запросы для печати и мобильных экранов */
+        @media print {
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            body {
+                background: white;
+                padding: 0;
+            }
+            .container {
+                box-shadow: none;
+                border-radius: 0;
+                padding: 10px;
+            }
+            #printSection,
+            #printSection * {
+                font-size: 10px !important;
+            }
+            .print-summary {
+                font-size: 22px !important;
+            }
+        }
         @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            .result-item,
+            .buttons-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .button-group {
+                width: 100%;
+                justify-content: flex-start;
+            }
+            .xx-fields-container {
+                padding-left: 0;
+                justify-content: center;
+            }
+            .report-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .report-label {
+                min-width: auto;
+            }
+            .report-select {
+                min-width: auto;
+                width: 100%;
+            }
+            .report-line2-wrapper {
+                flex-direction: column;
+                align-items: stretch;
+                min-width: auto;
+                width: 100%;
+            }
+            .checkbox-label {
+                justify-content: center;
+            }
+            .plan-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .plan-input-group {
+                justify-content: center;
+            }
+            .plan-result {
+                min-width: auto;
+            }
             .notes-section {
                 padding: 15px;
             }
@@ -731,26 +741,30 @@
 
     <div class="container">
 
-        <h1 class="no-print">📊 Конструктор заявок из Excel</h1>
+        <!-- ============================================================ -->
+        <!-- БЛОК 1: ЗАГОЛОВОК, ЗАГРУЗКА EXCEL И СКАЧИВАНИЕ ШАБЛОНА -->
+        <!-- ============================================================ -->
+        <div class="block-wrapper no-print">
+            <span class="block-badge">БЛОК 1 — Загрузка файла</span>
+            <h1>📊 Конструктор заявок из Excel</h1>
 
-        <!-- ЗАГРУЗКА ФАЙЛА -->
-        <div class="file-upload no-print" id="fileUpload">
-            <input type="file" id="fileInput" accept=".xlsx,.xls">
-            <div class="upload-text">📁 Нажмите или перетащите Excel файл</div>
-            <div class="upload-hint">Поддерживаются файлы .xlsx, .xls</div>
-        </div>
+            <div class="file-upload" id="fileUpload">
+                <input type="file" id="fileInput" accept=".xlsx,.xls">
+                <div class="upload-text">📁 Нажмите или перетащите Excel файл</div>
+                <div class="upload-hint">Поддерживаются файлы .xlsx, .xls</div>
+            </div>
 
-        <div class="template-link no-print">
-            <a id="downloadTemplate">📥 Скачать шаблон Excel</a>
+
         </div>
 
         <div class="processing no-print" id="processing">⏳ Обрабатываем файл...</div>
         <div class="error-message no-print" id="errorMessage"></div>
 
         <!-- ============================================================ -->
-        <!-- 1. СГЕНЕРИРОВАННЫЕ ЗАЯВКИ (появляются после загрузки) -->
+        <!-- БЛОК 2: СГЕНЕРИРОВАННЫЕ ЗАЯВКИ, СТАТИСТИКА И ИСКЛЮЧЕНИЯ -->
         <!-- ============================================================ -->
-        <div id="resultsSection" class="no-print" style="display: none;">
+        <div id="resultsSection" class="block-wrapper no-print" style="display: none;">
+            <span class="block-badge">БЛОК 2 — Сгенерированные заявки и статистика</span>
             <h2>Сгенерированные заявки:</h2>
             <div id="resultsList"></div>
 
@@ -789,9 +803,10 @@
         </div>
 
         <!-- ============================================================ -->
-        <!-- 2. БЛОК НАСТРОЙКИ СТРОК -->
+        <!-- БЛОК 3: НАСТРОЙКА СТРОК ШАПКИ ОТЧЁТА -->
         <!-- ============================================================ -->
-        <div class="report-header-section no-print">
+        <div class="report-header-section block-wrapper no-print" style="padding-top: 24px;">
+            <span class="block-badge">БЛОК 3 — Настройка строк шапки</span>
             <div class="report-row">
                 <label for="reportLine1" class="report-label">📌 Строка 1:</label>
                 <select id="reportLine1" class="report-select">
@@ -799,8 +814,17 @@
                     <option value="Доброе утро. На 8.00 остаётся {XX} машин (кросс-док межгород)">Доброе утро. На 8.00 остаётся {XX} машин (кросс-док межгород)</option>
                     <option value="Доброе утро. На 8.00 остаётся {XX} машин (паллетный вывоз межгород)">Доброе утро. На 8.00 остаётся {XX} машин (паллетный вывоз межгород)</option>
                     <option value="Доброе утро. На 8.00 остаётся {XX} машин (наши межгород)">Доброе утро. На 8.00 остаётся {XX} машин (наши межгород)</option>
+                    <option value="Доброе утро. На 8.00 остаётся XX машин (наши межгород)">Доброе утро. На 8.00 остаётся XX машин (наши межгород)</option>
+                    <option value="Доброе утро. На 08:00 остаётся XX машина межгород (авто в рем зоне).">Доброе утро. На 08:00 остаётся XX машина межгород (авто в рем зоне).</option>
+                    <option value="Доброе утро. На 08:00 остаётся XX машина межгород (нет на базе).">Доброе утро. На 08:00 остаётся XX машина межгород (нет на базе).</option>
                     <option value="Доброе утро. На 8.00 остаётся {YY} машин ({XX} машин кросс-док межгород, {ZZ} машины наши {QQ})">Доброе утро. На 8.00 остаётся {YY} машин ({XX} машин кросс-док межгород, {ZZ} машины наши {QQ})</option>
+                    <option value="__CUSTOM__">Свой вариант (прописываю сам)</option>
                 </select>
+            </div>
+
+            <div id="customLine1Row" class="report-row" style="display: none;">
+                <label for="customLine1Input" class="report-label">✏️ Текст строки 1:</label>
+                <input type="text" id="customLine1Input" class="report-select" style="cursor: text;" placeholder="Введите свой текст для Строки 1...">
             </div>
 
             <div id="xxFieldsContainer" class="xx-fields-container"></div>
@@ -811,6 +835,7 @@
                     <select id="reportLine2Select" class="report-line2-select">
                         <option value="Контейнер Газ. Милкис 250мл.">Контейнер Газ. Милкис 250мл.</option>
                         <option value="Контейнер Ананасы/Персики/Клубника/Черешня 580мл.">Контейнер Ананасы/Персики/Клубника/Черешня 580мл.</option>
+                        <option value="__CUSTOM__">Свой вариант (прописываю сам)</option>
                     </select>
                     <label class="checkbox-label">
                         <input type="checkbox" id="reportLine2Checkbox">
@@ -818,12 +843,18 @@
                     </label>
                 </div>
             </div>
+
+            <div id="customLine2Row" class="report-row" style="display: none;">
+                <label for="customLine2Input" class="report-label">✏️ Текст строки 2:</label>
+                <input type="text" id="customLine2Input" class="report-select" style="cursor: text;" placeholder="Введите свой текст для Строки 2...">
+            </div>
         </div>
 
         <!-- ============================================================ -->
-        <!-- 3. ПРЕВЬЮ СООБЩЕНИЯ -->
+        <!-- БЛОК 4: ПРЕВЬЮ ИТОГОВОГО СООБЩЕНИЯ -->
         <!-- ============================================================ -->
-        <div class="preview-section no-print">
+        <div class="preview-section block-wrapper no-print" style="padding-top: 22px;">
+            <span class="block-badge" style="background: #28a745;">БЛОК 4 — Превью сообщения</span>
             <div class="preview-header">
                 <span class="preview-title">📄 Превью сообщения:</span>
                 <button class="copy-btn-small" id="copyPreviewBtn">📋 Копировать</button>
@@ -832,17 +863,19 @@
         </div>
 
         <!-- ============================================================ -->
-        <!-- 4. ПРИМЕЧАНИЯ -->
+        <!-- БЛОК 5: ПРИМЕЧАНИЯ -->
         <!-- ============================================================ -->
-        <div class="notes-section no-print">
+        <div class="notes-section block-wrapper no-print" style="padding-top: 24px;">
+            <span class="block-badge" style="background: #e67e22;">БЛОК 5 — Примечания</span>
             <label for="userNotes" class="notes-label">📝 Примечания:</label>
-            <textarea id="userNotes" class="notes-textarea" placeholder="Введите ваши примечания здесь..." rows="3"></textarea>
+            <textarea id="userNotes" class="notes-textarea" placeholder="Введите ваши примечания здесь..." rows="5"></textarea>
         </div>
 
         <!-- ============================================================ -->
-        <!-- 5. ПЛАН -->
+        <!-- БЛОК 6: ПЛАН И РАСЧЁТ ПЛАН/ФАКТ -->
         <!-- ============================================================ -->
-        <div class="plan-section no-print">
+        <div class="plan-section block-wrapper no-print" style="padding-top: 24px;">
+            <span class="block-badge" style="background: #2e7d32;">БЛОК 6 — План / Факт</span>
             <div class="plan-row">
                 <span class="plan-label">📊 План:</span>
                 <div class="plan-input-group">
@@ -857,23 +890,39 @@
                     <label>3:</label>
                     <input type="number" min="0" value="0" id="plan3" class="plan-input">
                 </div>
+                <div class="plan-input-group">
+                    <label>приход:</label>
+                    <input type="number" min="0" value="0" id="planArrival" class="plan-input">
+                </div>
                 <span class="plan-result" id="planTotal">
                     <span class="plan-numbers" id="planNumbers">0/0/0</span>
-                    <span class="plan-total" id="planTotalText">План: 0/Факт: 0</span>
+                    <span class="plan-total" id="planTotalText">0/0</span>
+                    <div class="plan-extra-row" style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                        <span class="plan-extra" id="planBreakdownLine" style="font-size: 0.95em; font-weight: 700; color: #1b5e20;">0 (алк-0/п-0/прод-0)</span>
+                        <button type="button" class="copy-btn-small" id="copyBreakdownBtn" style="padding: 3px 8px; font-size: 0.78em; min-width: auto;">📋</button>
+                    </div>
+                    <div class="plan-extra-row" style="display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap;">
+                        <span class="plan-extra" id="planRdmLine" style="font-size: 0.9em; font-weight: 600; color: #1b5e20;">РДМ Прометей план: 0 (0/0/0) факт: 0 приход: 0</span>
+                        <button type="button" class="copy-btn-small" id="copyRdmBtn" style="padding: 3px 8px; font-size: 0.78em; min-width: auto;">📋</button>
+                    </div>
                 </span>
             </div>
         </div>
 
         <!-- ============================================================ -->
-        <!-- 6. КНОПКА КОПИРОВАНИЯ СООБЩЕНИЯ -->
+        <!-- БЛОК 7: ИТОГОВЫЕ КНОПКИ (КОПИРОВАТЬ СООБЩЕНИЕ / ПЕЧАТЬ / ОЧИСТКА) -->
         <!-- ============================================================ -->
-        <div class="buttons-row no-print">
-            <button class="copy-btn" id="copyReportBtn">📋 Скопировать сообщение</button>
-            <button class="copy-btn" id="showPrintTableBtn" style="display:none;">📊 Показать таблицу для печати</button>
+        <div class="block-wrapper no-print" style="margin-bottom: 0;">
+            <span class="block-badge">БЛОК 7 — Итоговые действия</span>
+            <div class="buttons-row" style="margin: 5px 0;">
+                <button class="copy-btn" id="copyReportBtn">📋 Скопировать сообщение</button>
+                <button class="copy-btn" id="showPrintTableBtn">📊 Показать таблицу для печати</button>
+                <button class="copy-btn" id="clearAllBtn" style="background: #e74c3c;">🗑️ Очистить</button>
+            </div>
         </div>
 
         <!-- ============================================================ -->
-        <!-- ПЕЧАТЬ -->
+        <!-- БЛОК 8: МАКЕТ ДЛЯ ПЕЧАТИ (СКРЫТ НА ЭКРАНЕ) -->
         <!-- ============================================================ -->
         <div id="printSection" class="print-only">
             <div id="printTable"></div>
@@ -883,11 +932,10 @@
 
     </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js">
-    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
     <script>
         // ============================================================
-        // 1. СПРАВОЧНИКИ
+        // JS-БЛОК 1: СПРАВОЧНИК ГОРОДОВ И ОРГАНИЗАЦИЙ
         // ============================================================
         const cityAssociations = {
             'Санкт-Петербург': { code: 'СПБ', org: ['Оазис'] },
@@ -909,7 +957,7 @@
         };
 
         // ============================================================
-        // 2. ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+        // JS-БЛОК 2: ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ СОСТОЯНИЯ
         // ============================================================
         let currentResults = [];
         let lowTonnageRoutes = [];
@@ -917,7 +965,7 @@
         let orgTotals = {};
 
         // ============================================================
-        // 3. ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ
+        // JS-БЛОК 3: ВСПОМОГАТЕЛЬНЫЕ ФУНКЦИИ (ЭКРАНИРОВАНИЕ, СКЛОНЕНИЯ, ОКРУГЛЕНИЕ)
         // ============================================================
         function escapeHtml(text) {
             if (typeof text !== 'string') text = String(text);
@@ -951,7 +999,7 @@
         }
 
         // ============================================================
-        // 4. ИЗВЛЕЧЕНИЕ ОРГАНИЗАЦИИ И ГОРОДА
+        // JS-БЛОК 4: ИЗВЛЕЧЕНИЕ ОРГАНИЗАЦИИ И ГОРОДА ИЗ СТРОКИ КЛИЕНТА
         // ============================================================
         function extractOrgAndCity(clientString) {
             const client = clientString.trim();
@@ -983,7 +1031,7 @@
         }
 
         // ============================================================
-        // 5. КОПИРОВАНИЕ В БУФЕР
+        // JS-БЛОК 5: КОПИРОВАНИЕ В БУФЕР ОБМЕНА
         // ============================================================
         async function copyToClipboard(text, element, successText) {
             const btn = element.tagName === 'BUTTON' ? element : element.closest('button');
@@ -1013,7 +1061,7 @@
         }
 
         // ============================================================
-        // 6. ОСНОВНАЯ ОБРАБОТКА ДАННЫХ
+        // JS-БЛОК 6: ОСНОВНАЯ ОБРАБОТКА ДАННЫХ И ГРУППИРОВКА МАРШРУТОВ
         // ============================================================
         function processData(jsonData) {
             try {
@@ -1172,7 +1220,7 @@
         }
 
         // ============================================================
-        // 7. ОТОБРАЖЕНИЕ РЕЗУЛЬТАТОВ
+        // JS-БЛОК 7: ВЫВОД РЕЗУЛЬТАТОВ И СТАТИСТИКИ НА СТРАНИЦУ (БЛОК 2)
         // ============================================================
         function displayResults(results, totalAlcoT, totalProdT, routesCount, skippedCount, lowTonnageCount, trucksCount) {
             const list = document.getElementById('resultsList');
@@ -1214,48 +1262,46 @@
 
             document.getElementById('stats').style.display = 'grid';
             document.getElementById('resultsSection').style.display = 'block';
-            document.getElementById('showPrintTableBtn').style.display = 'inline-block';
+            
 
-            updatePreview();
             updatePlanTotal();
 
             if (skippedRows.length) displaySkippedRows();
             if (lowTonnageRoutes.length) displayLowTonnageRoutes();
+            saveStateToStorage();
         }
 
         // ============================================================
-        // 8. ПЕЧАТЬ
+        // JS-БЛОК 8: ФОРМИРОВАНИЕ ТАБЛИЦЫ И ОТПРАВКА НА ПЕЧАТЬ (БЛОК 8)
         // ============================================================
         function showPrintTable() {
-            if (!currentResults.length) {
-                showError('Нет данных для печати');
-                return;
-            }
-
             const totalAlcoT = parseInt(document.getElementById('alcoTonsStat').textContent) || 0;
             const totalProdT = parseInt(document.getElementById('prodTonsStat').textContent) || 0;
-
-            let html = '<table class="print-table"><tr><td>№</td><td>Направление</td><td>Номер МЛ</td></tr>';
-            currentResults.forEach((r, i) => {
-                html += '<tr><td>' + (i + 1) + '</td><td>' + escapeHtml(r.text) + '</td><td>' + escapeHtml(r.ml || '-') +
-                    '</td></tr>';
-            });
-            html += '</table>';
             const totalT = totalAlcoT + totalProdT;
-            const tonsWord = declensionTons(totalT);
-            html += '<div class="print-summary">Итого: ' + totalT + ' ' + tonsWord + '. ' + totalProdT + 'т прод, ' +
-                totalAlcoT + 'т алко</div>';
 
-            document.getElementById('printTable').innerHTML = html;
+            if (currentResults.length) {
+                let html = '<table class="print-table"><tr><td>№</td><td>Направление</td><td>Номер МЛ</td></tr>';
+                currentResults.forEach((r, i) => {
+                    html += '<tr><td>' + (i + 1) + '</td><td>' + escapeHtml(r.text) + '</td><td>' + escapeHtml(r.ml || '-') +
+                        '</td></tr>';
+                });
+                html += '</table>';
+                const tonsWord = declensionTons(totalT);
+                html += '<div class="print-summary">Итого: ' + totalT + ' ' + tonsWord + '. ' + totalProdT + 'т прод, ' +
+                    totalAlcoT + 'т алко</div>';
+                document.getElementById('printTable').innerHTML = html;
+            } else {
+                document.getElementById('printTable').innerHTML = '<div class="print-summary">Перемещения отсутствуют</div>';
+            }
 
-            // Примечания
+            // Примечания (Блок 5)
             const userNotes = document.getElementById('userNotes').value.trim();
             document.getElementById('printNotes').innerHTML = userNotes ?
                 '<span class="print-notes-label">📝 Примечания:</span><div class="print-notes-content">' + escapeHtml(
                     userNotes) + '</div>' :
                 '';
 
-            // План
+            // План (Блок 6) — только 2 строки: 1/2/3 и план/факт
             const plan1 = parseInt(document.getElementById('plan1').value) || 0;
             const plan2 = parseInt(document.getElementById('plan2').value) || 0;
             const plan3 = parseInt(document.getElementById('plan3').value) || 0;
@@ -1263,17 +1309,15 @@
             const totalWithPlan = planSum + totalT;
 
             document.getElementById('printPlan').innerHTML =
-                '<span class="print-plan-label">📊 План:</span>' +
                 '<div class="print-plan-content">' + plan1 + '/' + plan2 + '/' + plan3 + '</div>' +
-                '<div class="print-plan-content" style="margin-top:5px; font-size:18px; color:#1b5e20;">План: ' + planSum +
-                '/Факт: ' + totalWithPlan + '</div>';
+                '<div class="print-plan-content" style="margin-top:5px;">' + planSum + '/' + totalWithPlan + '</div>';
 
             document.getElementById('printSection').style.display = 'block';
             window.print();
         }
 
         // ============================================================
-        // 9. КОПИРОВАНИЕ
+        // JS-БЛОК 9: ФУНКЦИИ КОПИРОВАНИЯ ОТДЕЛЬНЫХ ЭЛЕМЕНТОВ И СПИСКОВ
         // ============================================================
         function copyResult(btn, idx, withML) {
             if (!currentResults[idx]) return;
@@ -1289,8 +1333,8 @@
         function copySkippedRows(btn) {
             if (!skippedRows.length) return;
             const head = ['Номер', 'Клиент куда', 'Масса', 'Номер МЛ', 'Причина ошибки'];
-            const body = skippedRows.map(r => [r.number, r.client, r.mass, r.ml || '', r.reason].join('\t'));
-            copyToClipboard([head.join('\t')].concat(body).join('\n'), btn, '✅ Ошибки скопированы!');
+            const body = skippedRows.map(r => [r.number, r.client, r.mass, r.ml || '', r.reason].join('	'));
+            copyToClipboard([head.join('	')].concat(body).join('\n'), btn, '✅ Ошибки скопированы!');
         }
 
         function copyTotal(btn) {
@@ -1300,6 +1344,16 @@
                 return;
             }
             copyToClipboard(totalText, btn, '✅ Скопировано!');
+        }
+
+        function copyBreakdownLine(btn) {
+            const text = document.getElementById('planBreakdownLine').textContent;
+            copyToClipboard(text, btn, '✅ Скопировано!');
+        }
+
+        function copyRdmLine(btn) {
+            const text = document.getElementById('planRdmLine').textContent;
+            copyToClipboard(text, btn, '✅ Скопировано!');
         }
 
         function copyPreview(btn) {
@@ -1313,11 +1367,15 @@
         }
 
         // ============================================================
-        // 10. ПОЛУЧЕНИЕ ТЕКСТА ОТЧЁТА
+        // JS-БЛОК 10: СБОРКА ТЕКСТА ОТЧЁТА ДЛЯ ПРЕВЬЮ (БЛОК 3 + БЛОК 4)
         // ============================================================
         function getLine1WithValues() {
             const select = document.getElementById('reportLine1');
             let template = select.value;
+
+            if (template === '__CUSTOM__') {
+                return document.getElementById('customLine1Input').value;
+            }
 
             const inputs = document.querySelectorAll('.xx-field-group input, .xx-field-group select');
             const values = {};
@@ -1335,10 +1393,13 @@
                 const matches = template.match(/\{XX\d?\}/g) || [];
                 matches.forEach(match => {
                     const key = match.replace('{', '').replace('}', '');
-                    if (values[key]) {
+                    if (values[key] !== undefined) {
                         template = template.replace(match, values[key]);
                     }
                 });
+                if (values['XX'] !== undefined) {
+                    template = template.replace(/\bXX\b/g, values['XX']);
+                }
             }
             return template;
         }
@@ -1346,17 +1407,18 @@
         function getReportText() {
             const lines = [];
 
-            // 1. Доброе утро (строка 1)
+            // 1. Доброе утро (строка 1 из Блока 3)
             const line1 = getLine1WithValues();
             if (line1) lines.push(line1);
 
-            // 2. Строка 2 (если включена)
+            // 2. Строка 2 из Блока 3 (если включена)
             if (document.getElementById('reportLine2Checkbox').checked) {
-                const line2 = document.getElementById('reportLine2Select').value;
+                const line2Val = document.getElementById('reportLine2Select').value;
+                const line2 = line2Val === '__CUSTOM__' ? document.getElementById('customLine2Input').value : line2Val;
                 if (line2) lines.push(line2);
             }
 
-            // 3. Перемещения (только если есть)
+            // 3. Перемещения из Блока 2 (только если есть)
             if (currentResults.length) {
                 currentResults.forEach(r => { lines.push(r.text); });
                 const totalEl = document.getElementById('simpleTotal');
@@ -1369,27 +1431,59 @@
                 }
             }
 
-            // Убираем пустые строки
             return lines.filter(line => line.trim() !== '').join('\n');
         }
 
         // ============================================================
-        // 11. ОБНОВЛЕНИЕ ПРЕВЬЮ
+        // JS-БЛОК 11: ОБНОВЛЕНИЕ ПРЕВЬЮ (БЛОК 4) И РАСЧЁТ ПЛАНА (БЛОК 6)
         // ============================================================
         function updatePreview() {
             document.getElementById('previewContent').textContent = getReportText();
+            saveStateToStorage();
+        }
+
+        function buildMovesShortList() {
+            if (!currentResults || !currentResults.length) return '';
+            const orgOrder = ['Оазис', 'Прометей', 'Абсолют'];
+            const grouped = {};
+
+            currentResults.forEach(r => {
+                const cleaned = r.text.replace(/^Перемещение на\s+/i, '');
+                const m = cleaned.match(/^(\S+)\s+(Оазис|Прометей|Абсолют)\s+\d+\s+машин[аы]?\s+(.+)$/i);
+                if (m) {
+                    const city = m[1];
+                    const org = m[2];
+                    const rest = m[3];
+                    if (!grouped[org]) grouped[org] = [];
+                    grouped[org].push(city + ' ' + rest);
+                } else {
+                    if (!grouped['_other']) grouped['_other'] = [];
+                    grouped['_other'].push(cleaned);
+                }
+            });
+
+            const segments = [];
+            orgOrder.forEach(org => {
+                if (grouped[org] && grouped[org].length) {
+                    segments.push(org + ' ' + grouped[org].join('/'));
+                }
+            });
+            if (grouped['_other'] && grouped['_other'].length) {
+                segments.push(grouped['_other'].join('/'));
+            }
+
+            return segments.join('/');
         }
 
         function updatePlanTotal() {
             const plan1 = parseInt(document.getElementById('plan1').value) || 0;
             const plan2 = parseInt(document.getElementById('plan2').value) || 0;
             const plan3 = parseInt(document.getElementById('plan3').value) || 0;
+            const arrival = parseInt(document.getElementById('planArrival').value) || 0;
             const planSum = plan1 + plan2 + plan3;
 
-            // Обновляем числа
             document.getElementById('planNumbers').textContent = plan1 + '/' + plan2 + '/' + plan3;
 
-            // Получаем итог перемещений
             const totalEl = document.getElementById('simpleTotal');
             const totalText = totalEl.textContent;
             const match = totalText.match(/Итого:\s*(\d+)\s*тонн/);
@@ -1397,22 +1491,45 @@
 
             const factTotal = planSum + moveTotal;
 
-            document.getElementById('planTotalText').textContent = 'План: ' + planSum + '/Факт: ' + factTotal;
+            document.getElementById('planTotalText').textContent = planSum + '/' + factTotal;
 
-            // Обновляем превью
+            const breakdownLine = planSum + ' (алк-' + plan1 + '/п-' + plan2 + '/прод-' + plan3 + ')';
+            const movesShort = buildMovesShortList();
+            const rdmLine = 'РДМ Прометей план: ' + planSum + ' (' + plan1 + '/' + plan2 + '/' + plan3 + ') факт: ' + factTotal + (movesShort ? ' (перемещение на ' + movesShort + ')' : '') + ' приход: ' + arrival;
+
+            document.getElementById('planBreakdownLine').textContent = breakdownLine;
+            document.getElementById('planRdmLine').textContent = rdmLine;
+
+            saveStateToStorage();
             updatePreview();
         }
 
         // ============================================================
-        // 12. УПРАВЛЕНИЕ ПОЛЯМИ XX
+        // JS-БЛОК 12: УПРАВЛЕНИЕ ДИНАМИЧЕСКИМИ ПОЛЯМИ XX В БЛОКЕ 3
         // ============================================================
+        function toggleLine2Custom() {
+            const isCustom = document.getElementById('reportLine2Select').value === '__CUSTOM__';
+            document.getElementById('customLine2Row').style.display = isCustom ? 'flex' : 'none';
+        }
+
         function updateXXFields() {
             const template = document.getElementById('reportLine1').value;
             const container = document.getElementById('xxFieldsContainer');
+            const customRow = document.getElementById('customLine1Row');
+
+            if (template === '__CUSTOM__') {
+                customRow.style.display = 'flex';
+                container.innerHTML = '';
+                updatePreview();
+                return;
+            } else {
+                customRow.style.display = 'none';
+            }
 
             const matches = template.match(/\{XX\d?\}/g) || [];
             const extraMatches = template.match(/\{YY\}|\{ZZ\}|\{QQ\}/g) || [];
-            const uniqueMatches = [...new Set([...matches, ...extraMatches])];
+            const plainXXMatch = (!template.includes('{XX}') && /\bXX\b/.test(template)) ? ['XX'] : [];
+            const uniqueMatches = [...new Set([...matches, ...extraMatches, ...plainXXMatch])];
 
             if (uniqueMatches.length === 0) {
                 container.innerHTML = '';
@@ -1458,7 +1575,7 @@
         }
 
         // ============================================================
-        // 13. ОШИБКИ И СБРОС
+        // JS-БЛОК 13: ОБРАБОТКА ОШИБОК, СБРОС ИНТЕРФЕЙСА И ВЫВОД ИСКЛЮЧЕНИЙ
         // ============================================================
         function showError(msg) {
             const e = document.getElementById('errorMessage');
@@ -1474,14 +1591,17 @@
             document.getElementById('skippedSection').style.display = 'none';
             document.getElementById('lowTonnageSection').style.display = 'none';
             document.getElementById('printSection').style.display = 'none';
-            document.getElementById('showPrintTableBtn').style.display = 'none';
+            
             document.getElementById('previewContent').textContent = 'Доброе утро. К 8.00 всё загружено.';
             document.getElementById('userNotes').value = '';
             document.getElementById('plan1').value = 0;
             document.getElementById('plan2').value = 0;
             document.getElementById('plan3').value = 0;
+            document.getElementById('planArrival').value = 0;
             document.getElementById('planNumbers').textContent = '0/0/0';
-            document.getElementById('planTotalText').textContent = 'План: 0/Факт: 0';
+            document.getElementById('planTotalText').textContent = '0/0';
+            document.getElementById('planBreakdownLine').textContent = '0 (алк-0/п-0/прод-0)';
+            document.getElementById('planRdmLine').textContent = 'РДМ Прометей план: 0 (0/0/0) факт: 0 приход: 0';
             currentResults = [];
             lowTonnageRoutes = [];
             skippedRows = [];
@@ -1522,7 +1642,7 @@
         }
 
         // ============================================================
-        // 14. ШАБЛОН
+        // JS-БЛОК 14: ГЕНЕРАЦИЯ И СКАЧИВАНИЕ ШАБЛОНА EXCEL (БЛОК 1)
         // ============================================================
         function downloadTemplate() {
             const data = [
@@ -1538,8 +1658,8 @@
                 ['', '', '', '', '', 'ПР456', '', 'Прометей Казань', '', '', '', '', '', '', '', '', '2000', '', '', '',
                     'МЛ-003', '', 'Пример продуктов'
                 ],
-                ['', '', '', '', '', 'РЛА789', '', 'Абсолют Челябинск', '', '', '', '', '', '', '', '', '1600', '', '',
-                    '', 'МЛ-004', '', 'Если только Абсолют - автоматом ЧЛБ'
+                ['', '', '', '', '', 'РЛА789', '', 'Абсолют Челябинск', '', '', '', '', '', '', '', '', '1600', '', '', '',
+                    'МЛ-004', '', 'Если только Абсолют - автоматом ЧЛБ'
                 ],
                 ['', '', '', '', '', 'ПР789', '', 'Прометей Москва', '', '', '', '', '', '', '', '', '0', '', '', '',
                     'МЛ-005', '', 'Ошибка: Москва не в списке городов'
@@ -1552,7 +1672,7 @@
         }
 
         // ============================================================
-        // 15. ЗАГРУЗКА ФАЙЛА
+        // JS-БЛОК 15: ЧТЕНИЕ ФАЙЛА ЧЕРЕЗ FILEREADER И SHEETJS (БЛОК 1)
         // ============================================================
         function handleFile(file) {
             if (!file) {
@@ -1582,16 +1702,172 @@
             reader.readAsArrayBuffer(file);
         }
 
+        
         // ============================================================
-        // 16. ИНИЦИАЛИЗАЦИЯ
+        // JS-БЛОК 15.5: СОХРАНЕНИЕ И ВОССТАНОВЛЕНИЕ СОСТОЯНИЯ В LOCALSTORAGE
+        // ============================================================
+        const STORAGE_KEY = 'excel_claim_builder_state_v1';
+
+        function collectCurrentState() {
+            const xxValues = {};
+            document.querySelectorAll('.xx-field-group input, .xx-field-group select').forEach(el => {
+                if (el.dataset.placeholder) {
+                    xxValues[el.dataset.placeholder] = el.value;
+                }
+            });
+
+            return {
+                reportLine1: document.getElementById('reportLine1').value,
+                customLine1Input: document.getElementById('customLine1Input').value,
+                xxValues: xxValues,
+                reportLine2Select: document.getElementById('reportLine2Select').value,
+                customLine2Input: document.getElementById('customLine2Input').value,
+                reportLine2Checkbox: document.getElementById('reportLine2Checkbox').checked,
+                userNotes: document.getElementById('userNotes').value,
+                plan1: document.getElementById('plan1').value,
+                plan2: document.getElementById('plan2').value,
+                plan3: document.getElementById('plan3').value,
+                planArrival: document.getElementById('planArrival').value,
+                currentResults: currentResults,
+                lowTonnageRoutes: lowTonnageRoutes,
+                skippedRows: skippedRows,
+                orgTotals: orgTotals,
+                alcoTonsStat: document.getElementById('alcoTonsStat').textContent,
+                prodTonsStat: document.getElementById('prodTonsStat').textContent,
+                simpleTotalHtml: document.getElementById('simpleTotal').innerHTML,
+                rowsCount: document.getElementById('rowsCount').textContent,
+                routesCount: document.getElementById('routesCount').textContent,
+                lowTonnageCount: document.getElementById('lowTonnageCount').textContent,
+                skippedCount: document.getElementById('skippedCount').textContent,
+                trucksCount: document.getElementById('trucksCount').textContent
+            };
+        }
+
+        function saveStateToStorage() {
+            try {
+                const state = collectCurrentState();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+            } catch (e) {
+                console.warn('Не удалось сохранить состояние в localStorage:', e);
+            }
+        }
+
+        function restoreStateFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const state = JSON.parse(raw);
+
+                if (state.reportLine1) {
+                    document.getElementById('reportLine1').value = state.reportLine1;
+                }
+                if (state.customLine1Input !== undefined) {
+                    document.getElementById('customLine1Input').value = state.customLine1Input;
+                }
+                updateXXFields();
+                if (state.xxValues) {
+                    document.querySelectorAll('.xx-field-group input, .xx-field-group select').forEach(el => {
+                        const key = el.dataset.placeholder;
+                        if (key && state.xxValues[key] !== undefined) {
+                            el.value = state.xxValues[key];
+                        }
+                    });
+                }
+
+                if (state.reportLine2Select) {
+                    document.getElementById('reportLine2Select').value = state.reportLine2Select;
+                }
+                if (state.customLine2Input !== undefined) {
+                    document.getElementById('customLine2Input').value = state.customLine2Input;
+                }
+                toggleLine2Custom();
+                document.getElementById('reportLine2Checkbox').checked = Boolean(state.reportLine2Checkbox);
+
+                if (state.userNotes !== undefined) {
+                    document.getElementById('userNotes').value = state.userNotes;
+                }
+                if (state.plan1 !== undefined) document.getElementById('plan1').value = state.plan1;
+                if (state.plan2 !== undefined) document.getElementById('plan2').value = state.plan2;
+                if (state.plan3 !== undefined) document.getElementById('plan3').value = state.plan3;
+                if (state.planArrival !== undefined) document.getElementById('planArrival').value = state.planArrival;
+
+                if (Array.isArray(state.currentResults) && state.currentResults.length > 0) {
+                    currentResults = state.currentResults;
+                    lowTonnageRoutes = Array.isArray(state.lowTonnageRoutes) ? state.lowTonnageRoutes : [];
+                    skippedRows = Array.isArray(state.skippedRows) ? state.skippedRows : [];
+                    orgTotals = state.orgTotals || {};
+
+                    const list = document.getElementById('resultsList');
+                    list.innerHTML = '';
+                    currentResults.forEach((r, i) => {
+                        const div = document.createElement('div');
+                        div.className = 'result-item';
+                        div.innerHTML = '<span>' + escapeHtml(r.textWithML) + '</span>' +
+                            '<div class="button-group">' +
+                            '<span class="button-label">Копировать:</span>' +
+                            '<button class="copy-btn-small" data-index="' + i + '" data-ml="true">📋 с МЛ</button>' +
+                            '<button class="copy-btn-small" data-index="' + i + '" data-ml="false">📋 без МЛ</button>' +
+                            '</div>';
+                        list.appendChild(div);
+                    });
+
+                    document.querySelectorAll('.copy-btn-small[data-index]').forEach(btn => {
+                        btn.addEventListener('click', function() {
+                            const index = parseInt(this.getAttribute('data-index'));
+                            const withML = this.getAttribute('data-ml') === 'true';
+                            copyResult(this, index, withML);
+                        });
+                    });
+
+                    if (state.rowsCount !== undefined) document.getElementById('rowsCount').textContent = state.rowsCount;
+                    if (state.routesCount !== undefined) document.getElementById('routesCount').textContent = state.routesCount;
+                    if (state.lowTonnageCount !== undefined) document.getElementById('lowTonnageCount').textContent = state.lowTonnageCount;
+                    if (state.skippedCount !== undefined) document.getElementById('skippedCount').textContent = state.skippedCount;
+                    if (state.trucksCount !== undefined) document.getElementById('trucksCount').textContent = state.trucksCount;
+                    if (state.alcoTonsStat !== undefined) document.getElementById('alcoTonsStat').textContent = state.alcoTonsStat;
+                    if (state.prodTonsStat !== undefined) document.getElementById('prodTonsStat').textContent = state.prodTonsStat;
+                    if (state.simpleTotalHtml) document.getElementById('simpleTotal').innerHTML = state.simpleTotalHtml;
+
+                    document.getElementById('stats').style.display = 'grid';
+                    document.getElementById('resultsSection').style.display = 'block';
+
+                    if (skippedRows.length) displaySkippedRows();
+                    if (lowTonnageRoutes.length) displayLowTonnageRoutes();
+                }
+
+                updatePlanTotal();
+                updatePreview();
+                saveStateToStorage();
+            } catch (e) {
+                console.warn('Ошибка восстановления состояния:', e);
+            }
+        }
+
+        function clearAllData() {
+            resetState();
+            document.getElementById('reportLine1').selectedIndex = 0;
+            document.getElementById('customLine1Input').value = '';
+            updateXXFields();
+            document.getElementById('reportLine2Select').selectedIndex = 0;
+            document.getElementById('customLine2Input').value = '';
+            toggleLine2Custom();
+            document.getElementById('reportLine2Checkbox').checked = false;
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+            updatePlanTotal();
+            updatePreview();
+        }
+
+        // ============================================================
+        // JS-БЛОК 16: ИНИЦИАЛИЗАЦИЯ И ПРИВЯЗКА ВСЕХ ОБРАБОТЧИКОВ СОБЫТИЙ
         // ============================================================
         document.addEventListener('DOMContentLoaded', function() {
 
-            // ---- Загрузка файла ----
+            // ---- Загрузка файла (Блок 1) ----
             const fileInput = document.getElementById('fileInput');
             const fileUpload = document.getElementById('fileUpload');
 
-            // Выбор файла через клик
             fileInput.addEventListener('change', function(e) {
                 if (this.files && this.files.length > 0) {
                     handleFile(this.files[0]);
@@ -1599,7 +1875,6 @@
                 this.value = '';
             });
 
-            // Drag & Drop
             fileUpload.addEventListener('dragover', function(e) {
                 e.preventDefault();
                 this.classList.add('dragover');
@@ -1621,22 +1896,41 @@
                 }
             });
 
-            // ---- Настройка строк ----
-            document.getElementById('reportLine1').addEventListener('change', updateXXFields);
-            updateXXFields();
+            // ---- Настройка строк (Блок 3) ----
+            document.getElementById('reportLine1').addEventListener('change', function() {
+                updateXXFields();
+                saveStateToStorage();
+            });
 
+            document.getElementById('customLine1Input').addEventListener('input', updatePreview);
             document.getElementById('reportLine2Checkbox').addEventListener('change', updatePreview);
-            document.getElementById('reportLine2Select').addEventListener('change', updatePreview);
+            document.getElementById('reportLine2Select').addEventListener('change', function() {
+                toggleLine2Custom();
+                updatePreview();
+            });
+            document.getElementById('customLine2Input').addEventListener('input', updatePreview);
 
-            // ---- План ----
+            // ---- План (Блок 6) ----
             document.getElementById('plan1').addEventListener('input', updatePlanTotal);
             document.getElementById('plan2').addEventListener('input', updatePlanTotal);
             document.getElementById('plan3').addEventListener('input', updatePlanTotal);
+            document.getElementById('planArrival').addEventListener('input', updatePlanTotal);
 
-            // ---- Примечания ----
+            // ---- Примечания (Блок 5) ----
             document.getElementById('userNotes').addEventListener('input', updatePreview);
 
-            // ---- Кнопки ----
+            // ---- Кнопка очистки (Блок 7) ----
+            document.getElementById('clearAllBtn').addEventListener('click', clearAllData);
+
+            // ---- Восстановление сохранённого состояния или инициализация по умолчанию ----
+            if (localStorage.getItem(STORAGE_KEY)) {
+                restoreStateFromStorage();
+            } else {
+                updateXXFields();
+                updatePlanTotal();
+            }
+
+            // ---- Кнопки копирования, печати и шаблона (Блоки 1, 2, 4, 7) ----
             document.getElementById('copyAllWithMLBtn').addEventListener('click', function(e) {
                 copyAllResults(e.target, true);
             });
@@ -1649,6 +1943,12 @@
             document.getElementById('copyTotalBtn').addEventListener('click', function(e) {
                 copyTotal(e.target);
             });
+            document.getElementById('copyBreakdownBtn').addEventListener('click', function(e) {
+                copyBreakdownLine(e.target);
+            });
+            document.getElementById('copyRdmBtn').addEventListener('click', function(e) {
+                copyRdmLine(e.target);
+            });
             document.getElementById('copyReportBtn').addEventListener('click', function(e) {
                 copyReport(e.target);
             });
@@ -1656,7 +1956,7 @@
                 copyPreview(e.target);
             });
             document.getElementById('showPrintTableBtn').addEventListener('click', showPrintTable);
-            document.getElementById('downloadTemplate').addEventListener('click', downloadTemplate);
+
 
             console.log('✅ Приложение инициализировано');
         });
