@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОптТорг Конструктор v1.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-page: #f0f4f8;
+            --bg-card: #ffffff;
+            --bg-hover: #f0f4fa;
+            --bg-active: #f8faff;
+            --bg-accent: #e8f0fe;
+            --fg-primary: #1a2332;
+            --fg-secondary: #4a5a78;
+            --fg-muted: #6b7a93;
+            --fg-placeholder: #9aabbf;
+            --border-default: #e8edf4;
+            --border-hover: #d0dce8;
+            --border-active: #b0c4d8;
+            --accent: #4a7db5;
+            --accent-glow: rgba(74, 125, 181, 0.08);
+            --accent-soft: #e8f0fe;
+            --success: #2d8f5c;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.03);
+            --shadow-md: 0 2px 12px rgba(0,0,0,0.06);
+            --shadow-lg: 0 2px 12px rgba(74,125,181,0.08);
+            --shadow-hover: 0 2px 8px rgba(0,0,0,0.05);
+            --font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            --radius-card: 14px;
+            --radius-btn: 30px;
+            --radius-variant: 20px;
+            --radius-toast: 12px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-family);
+            background: var(--bg-page);
+            color: var(--fg-primary);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-default);
+            border-radius: var(--radius-card);
+            padding: 14px 16px 16px;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .card:hover {
+            border-color: var(--border-hover);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .card.has-active {
+            border-color: var(--accent);
+            background: var(--bg-active);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            padding: 0.25rem 0.4rem;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.15s ease;
+            user-select: none;
+            gap: 0.5rem;
+        }
+
+        .checkbox-wrapper:hover {
+            background: var(--bg-hover);
+        }
+
+        .checkbox-wrapper.checked {
+            background: var(--accent-soft);
+        }
+
+        .custom-checkbox {
+            width: 18px;
+            height: 18px;
+            border: 2px solid var(--border-default);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+            flex-shrink: 0;
+            background: var(--bg-card);
+        }
+
+        .checkbox-wrapper.checked .custom-checkbox {
+            background: var(--accent);
+            border-color: var(--accent);
+        }
+
+        .check-icon {
+            width: 12px;
+            height: 12px;
+            stroke: #fff;
+            stroke-width: 3;
+            display: none;
+        }
+
+        .checkbox-wrapper.checked .check-icon {
+            display: block;
+        }
+
+        .item-name {
+            flex: 1;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--fg-primary);
+        }
+
+        .item-suffix {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--fg-muted);
+            font-family: 'JetBrains Mono', monospace;
+            margin-right: 4px;
+        }
+
+        .result-section {
+            background: rgba(240, 244, 248, 0.92);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 12px 0;
+            margin-bottom: 4px;
+        }
+
+        .result-inner {
+            background: var(--bg-card);
+            border-radius: var(--radius-card);
+            padding: 16px 24px;
+            box-shadow: var(--shadow-md);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+
+        .result-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .result-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--fg-muted);
+        }
+
+        .result-actions {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .selected-count {
+            font-size: 11px;
+            font-weight: 400;
+            color: var(--fg-counter);
+            background: var(--bg-hover);
+            padding: 2px 12px;
+            border-radius: 12px;
+        }
+
+        .btn {
+            padding: 6px 18px;
+            border-radius: var(--radius-btn);
+            font-weight: 500;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid var(--border-default);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--bg-card);
+            color: var(--fg-secondary);
+        }
+
+        .btn:hover {
+            border-color: var(--border-active);
+            background: var(--bg-hover);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: #3a6da0;
+            border-color: #3a6da0;
+            box-shadow: 0 2px 12px rgba(74,125,181,0.25);
+        }
+
+        .btn-clear {
+            color: var(--fg-muted);
+            border-color: var(--border-default);
+            background: transparent;
+        }
+
+        .btn-clear:hover {
+            border-color: #dc3545;
+            color: #dc3545;
+            background: rgba(220, 53, 69, 0.05);
+        }
+
+        .result-text {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--fg-primary);
+            line-height: 1.6;
+            min-height: 52px;
+            padding: 8px 0;
+            word-break: break-all;
+        }
+
+        .result-text .empty {
+            color: var(--fg-placeholder);
+            font-weight: 400;
+        }
+
+        .result-text .prefix {
+            color: var(--fg-secondary);
+            font-weight: 500;
+        }
+
+        .blocks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 14px;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(80px);
+            background: var(--success);
+            color: #fff;
+            padding: 10px 24px;
+            border-radius: var(--radius-toast);
+            font-weight: 500;
+            font-size: 14px;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(45, 143, 92, 0.3);
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .block-card { opacity: 0; animation: fadeInUp 0.35s ease forwards; }
+
+        @media (max-width: 600px) {
+            .blocks-grid { grid-template-columns: 1fr; }
+            .result-text { font-size: 15px; }
+            .card { padding: 12px; }
+            .result-inner { padding: 12px 16px; }
+            .result-header { flex-direction: column; align-items: flex-start; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header style="margin-bottom: 20px;">
+            <h1 style="font-size: 24px; font-weight: 700; margin-bottom: 2px; color: var(--fg-primary);">
+                ОптТорг Конструктор
+                <span style="font-size: 14px; font-weight: 500; color: var(--fg-muted);">v1.0</span>
+            </h1>
+            <p style="font-size: 14px; color: var(--fg-muted); margin: 0;">
+                Группировка по материалу и объёму
+            </p>
+        </header>
+
+        <div class="result-section">
+            <div class="result-inner">
+                <div class="result-header">
+                    <span class="result-label">Итоговая строка</span>
+                    <div class="result-actions">
+                        <span class="selected-count" id="itemCount">0 позиций</span>
+                        <button class="btn btn-primary" id="copyBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                            </svg>
+                            Копировать
+                        </button>
+                        <button class="btn btn-clear" id="clearBtn">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                            Очистить
+                        </button>
+                    </div>
+                </div>
+                <div class="result-text" id="resultText">
+                    <span class="prefix">ОптТорг</span> <span class="empty">(выберите товары)</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="blocks-grid" id="blocksContainer"></div>
+    </div>
+
+    <div class="toast" id="toast">Скопировано!</div>
+
+    <script>
+        // ============================================================
+        // ОПТТОРГ КОНСТРУКТОР v1.0
+        // ============================================================
+
+        const items = [
+            { id: 'zhig_st', name: 'Жигулевское', type: 'ст', volume: '0,45' },
+            { id: 'yuzh_st', name: 'Южное', type: 'ст', volume: '0,45' }
+        ];
+
+        let selected = new Set();
+
+        function render() {
+            let html = '';
+            items.forEach((it, idx) => {
+                let isChecked = selected.has(it.id);
+                const cardClass = isChecked ? 'card has-active' : 'card';
+
+                html += `
+                    <div class="${cardClass} block-card" style="animation-delay: ${idx * 40}ms">
+                        <div class="checkbox-wrapper ${isChecked ? 'checked' : ''}" data-id="${it.id}">
+                            <span class="custom-checkbox">
+                                <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                            </span>
+                            <span class="item-name">${it.name}</span>
+                            <span class="item-suffix">${it.type} ${it.volume}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            document.getElementById('blocksContainer').innerHTML = html;
+        }
+
+        function update() {
+            const selectedItems = items.filter(it => selected.has(it.id));
+            if (selectedItems.length === 0) {
+                document.getElementById('resultText').innerHTML = `<span class="prefix">ОптТорг</span> <span class="empty">(выберите товары)</span>`;
+                document.getElementById('itemCount').innerHTML = `0 позиций`;
+                return;
+            }
+
+            // Группировка по типу упаковки
+            const groups = {};
+            selectedItems.forEach(it => {
+                const key = `${it.type}_${it.volume}`;
+                if (!groups[key]) groups[key] = { type: it.type, volume: it.volume, names: [] };
+                groups[key].names.push(it.name);
+            });
+
+            const parts = [];
+
+            // Сначала ст, потом ж-б, потом пэт
+            const typeOrder = ['ст', 'ж-б', 'пэт'];
+            const sortedKeys = Object.keys(groups).sort((a, b) => {
+                const [ta, va] = a.split('_');
+                const [tb, vb] = b.split('_');
+                const idxA = typeOrder.indexOf(ta);
+                const idxB = typeOrder.indexOf(tb);
+                if (idxA !== idxB) return idxA - idxB;
+                return parseFloat(va.replace(',', '.')) - parseFloat(vb.replace(',', '.'));
+            });
+
+            sortedKeys.forEach(key => {
+                const g = groups[key];
+                const namesStr = g.names.sort().join('/');
+                parts.push(`${namesStr} ${g.type} ${g.volume}`);
+            });
+
+            const finalStr = parts.join('/');
+            document.getElementById('resultText').innerHTML = `<span class="prefix">ОптТорг</span> (${finalStr})`;
+            document.getElementById('itemCount').innerHTML = `${selectedItems.length} позиций`;
+        }
+
+        function onClick(e) {
+            let wrap = e.target.closest('.checkbox-wrapper');
+            if (!wrap) return;
+            let id = wrap.dataset.id;
+            if (id) {
+                selected.has(id) ? selected.delete(id) : selected.add(id);
+                render();
+                update();
+            }
+        }
+
+        function copyResult() {
+            let text = document.getElementById('resultText').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                let toast = document.getElementById('toast');
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 1500);
+            }).catch(() => alert('Не удалось скопировать текст'));
+        }
+
+        function clearAll() {
+            selected.clear();
+            render();
+            update();
+        }
+
+        function init() {
+            render();
+            document.getElementById('blocksContainer').addEventListener('click', onClick);
+            document.getElementById('copyBtn').addEventListener('click', copyResult);
+            document.getElementById('clearBtn').addEventListener('click', clearAll);
+            update();
+        }
+
+        init();
+    </script>
+</body>
+</html>
